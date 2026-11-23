@@ -86,7 +86,7 @@ Click a picture to open the page or app. The home page holds the same cards, in 
 | [`/work/dealer-revenue/`](https://maidenpeter.github.io/work/dealer-revenue/) | Case study: a Kenyan dealer group's revenue counted twice (anonymised) |
 | [`/work/ifrs17-measurement/`](https://maidenpeter.github.io/work/ifrs17-measurement/) | Case study: IFRS 17 discounting and risk adjustment on US industry triangles |
 | [`/work/reserve-adequacy/`](https://maidenpeter.github.io/work/reserve-adequacy/) | Case study: a reserve adequacy test on Kenya's general insurers, from the regulator's quarterly claims statistics (the old `/work/valuation-adequacy/` redirects here) |
-| [`/about/`](https://maidenpeter.github.io/about/) | CV, with a career timeline |
+| [`/about/`](https://maidenpeter.github.io/about/) | About: reserving, pricing and data work, each with a worked example and where to see it on the site; education, placings, products and tools |
 | `404.html`, `sitemap.xml`, `robots.txt` | The usual |
 
 ## The Kenya insurance series
@@ -181,10 +181,9 @@ The site will move to `marionpeter.nuruops.com`; the steps are in [docs/custom-d
 
 ## Why I built this
 
-From 2022 to 2025 I worked in data, actuarial and reserving roles at an insurance group in Kenya and Mauritius.
-Employer data stays with the employer, so none of that work can be shown. This site runs the same skills on public data
-instead: the regulator's returns for Kenya's market, insurers' published accounts for reserving, and US industry data
-where a method needs a long history.
+I studied actuarial science and am completing an MSc in data science. I wanted reserving, pricing and data work that
+anyone can check, so the site runs on public data: the regulator's returns for Kenya's market, insurers' published
+accounts for reserving, and US industry data where a method needs a long history.
 
 The work I like best starts by checking whether the data can be trusted, and the site is built the same way. Every
 number comes from a figures file that a script recomputes from its source, the pages come out of one build, and every

@@ -18,8 +18,6 @@ from figures import (KENYA as K, CLASS_RESULTS, BACKTEST, DEALER as D, IFRS17 as
 from nav import nav_html, series_html, NAV_JS, NAV_CSS, THEME_HEAD, ROLE
 from kenya_story import story
 import case_viz
-import viz
-import re
 from ask_bank import bank as ask_bank, DEFINITIONS as ASK_DEFS, GROUPS as ASK_GROUPS
 import ask_answers
 
@@ -118,7 +116,7 @@ def layout(path, title, desc, body, section=None, og_title=None, up="/", series=
 {body}
 </main>
 <footer class="site-foot"><div class="wrap">
-<p>Marion Peter, {esc(ROLE)}. Everything on this site uses public data or anonymised work; no employer data is used. Kenya figures come from the Insurance Regulatory Authority's quarterly returns, which are unaudited.</p>
+<p>Marion Peter, {esc(ROLE)}. Everything on this site uses public data or anonymised work. Kenya figures come from the Insurance Regulatory Authority's quarterly returns, which are unaudited.</p>
 <p><a href="mailto:{EMAIL}">Email</a></p>
 </div></footer>
 {NAV_JS}
@@ -682,7 +680,7 @@ def home():
 <div class="hero-text">
 <span class="eyebrow">Insurance and reinsurance analysis</span>
 <h1 id="h1">I take messy regulatory data, check it properly and turn it into decisions</h1>
-<p class="lede">From 2022 to 2025 I worked in data, actuarial and reserving roles at an insurance group in Kenya and Mauritius. The work below rebuilds Kenya's general insurance market from the regulator's own returns, checks it {n(K['checks'])} times, and answers the questions an insurer's board or a reinsurer would ask of it.</p>
+<p class="lede">I studied actuarial science at Strathmore and am completing an MSc in data science. The work below rebuilds Kenya's general insurance market from the regulator's own returns, checks it {n(K['checks'])} times, and answers the questions an insurer's board or a reinsurer would ask of it.</p>
 <div class="cta"><a class="btn primary" href="#work">See the Kenya series</a><a class="btn quiet" href="#actuarial">See the actuarial work</a></div>
 <p class="placings">{plac}</p>
 </div>
@@ -1071,71 +1069,54 @@ MOVED = """<!doctype html>
 """
 
 
-def career_timeline(roles, edu, placings):
-    """The CV as a timeline, drawn to the year. Every year comes from the dates written in the CV entries
-    below it; an entry still in progress sits at the latest year the CV mentions."""
-    def years(s):
-        ys = [int(y) for y in re.findall(r"\d{4}", s)]
-        return ys[0], ys[-1]
-    latest = max(y for s in [r[0] for r in roles] + [e[0] for e in edu] + [p[0] for p in placings] for y in map(int, re.findall(r"\d{4}", s)))
-    work = sorted(((t, f"{org}, {w}", *years(w), "bar") for w, t, org, _, _, _ in roles), key=lambda x: (x[2], x[3]))
-    study = sorted(((t, f"{org}, {w[0].lower() + w[1:] if not w[0].isdigit() else w}", *((latest, latest) if not re.search(r"\d{4}", w) else years(w)), "dot")
-                    for w, t, org in edu), key=lambda x: x[2])
-    placed = sorted(((t, w, int(w), int(w), "ring") for w, t, _ in placings), key=lambda x: x[2])
-    first = min(x[2] for x in work + study + placed)
-    ys = list(range(first, latest + 1))
-    every = work + study + placed
-    return viz.figure(
-        "Career at a glance",
-        viz.timeline([("Work", work), ("Study", study), ("Recognition", placed)], ys,
-                     "Career timeline: " + "; ".join(f"{t}, {n}" for t, n, *_ in every) + "."),
-        sub="Roles, study and placings by year, drawn to the year. The dates under each name are as written in the CV below.",
-        key=viz.key([("tl-bar", "Role"), ("tl-dot", "Qualification, completed or in progress"), ("tl-ring", "Placing")]),
-        table=viz.table(["Item", "Dates"], [[t, n] for t, n, *_ in every]))
+# What the About page says Marion works on. Each line describes work already on this site, and /ask/ quotes these
+# lines, so tools/check_ask.py fails if one is changed here without its page being rebuilt.
+WORK_RESERVING = "Chain ladder, Bornhuetter-Ferguson, Mack and an ODP bootstrap; IFRS 17 measurement; and testing whether booked reserves held up."
+WORK_PRICING = "Rate adequacy by class, credibility between an insurer's own experience and the market's, and health product design on a synthetic book."
+WORK_DATA = "Rebuilding a dataset from its source and checking it before anything is drawn from it: regulator workbooks, PDFs, statements and system extracts."
+
+
+def about_work():
+    """Three areas of work, each with what it covers, a worked example on public data and where to see it on the site."""
+    def links(items):
+        return ", ".join(f'<a href="{u}">{t}</a>' for u, t in items)
+    areas = [
+        ("Reserving", WORK_RESERVING,
+         f"Worked example on public data: a chain ladder fitted on what was known at the end of 1994 and held against the next three years of payments. {w(BACKTEST_AE['over_reserved'], True)} of {w(BACKTEST_AE['lines'])} US industry lines were over-reserved by {BACKTEST_AE['low']} to {BACKTEST_AE['high']}%; private motor came in at {BACKTEST_AE['private_motor']} of expected.",
+         [(HIL_URL, "Health IBNR Lab"), (RESERVE_URL, "Kenya Reserve Check"), ("/work/reserve-adequacy/", "Reserve adequacy test"), ("/work/ifrs17-measurement/", "IFRS 17 measurement")]),
+        ("Pricing", WORK_PRICING,
+         f"Worked example on public data: Buhlmann-Straub credibility across {CREDIBILITY['insurers']} US private motor insurers. An insurer needs about US${CREDIBILITY['k_m']}m of five-year premium before its own experience earns half credibility; for the smaller half of insurers the blend predicted the next loss ratios {d1(CREDIBILITY['small_gain'], False)}% more accurately than their own experience.",
+         [(PAGE["lossmap"], "Kenya Insurance Loss Map"), (IPL_URL, "Instalment Persistency Lab"), ("/#agroshield", "AgroShield")]),
+        ("Data", WORK_DATA,
+         f"Worked example on public data: the Kenya Insurer Explorer, every insurer's returns validated with {n(K['checks'])} checks.",
+         [(PAGE["explorer"], "Kenya Insurer Explorer"), (MPESA_URL, "M-Pesa Statement to Excel"), ("/work/dealer-revenue/", "Dealer revenue audit")]),
+    ]
+    return "".join(f"""<div class="role"><div class="when">{t}</div><div class="what"><p>{d}</p>
+<p class="ex">{ex}</p><p class="small">See: {links(ls)}</p></div></div>""" for t, d, ex, ls in areas)
 
 
 def about():
-    roles = [
-        ("2024 to 2025", "Reserving Analyst", "MUA Mauritius and East Africa", "Local and regional market",
-         ["Group-level IBNR reserve calculations across multiple entities", "Reserve adequacy testing on the reserving methodology itself", "IFRS 17 reporting support"],
-         f"Worked example on public data: a chain ladder fitted on what was known at the end of 1994 and held against the next three years of payments. {w(BACKTEST_AE['over_reserved'], True)} of {w(BACKTEST_AE['lines'])} US industry lines were over-reserved by {BACKTEST_AE['low']} to {BACKTEST_AE['high']}%; private motor came in at {BACKTEST_AE['private_motor']} of expected. See also the <a href=\"/work/ifrs17-measurement/\">IFRS 17 measurement</a> case study."),
-        ("2023 to 2024", "Actuarial Analyst", "MUA Insurance (Kenya) Limited", "Local market",
-         ["Product and claims analysis to support pricing decisions", "Capital modelling, stress testing and scenario analysis", "Portfolio, intermediary, and risk and profitability analysis"],
-         f"Worked example on public data: Buhlmann-Straub credibility across {CREDIBILITY['insurers']} US private motor insurers. An insurer needs about US${CREDIBILITY['k_m']}m of five-year premium before its own experience earns half credibility; for the smaller half of insurers the blend predicted the next loss ratios {d1(CREDIBILITY['small_gain'], False)}% more accurately than their own experience. See also the <a href=\"{PAGE['lossmap']}\">Kenya Loss Map</a> rate gap."),
-        ("June 2022 to February 2023", "Data Analyst", "MUA Insurance (Kenya) Limited", "Local market",
-         ["Power BI and Excel dashboards tracking KPIs and operational metrics", "Automated claims and performance reporting", "Data cleaning, validation and quality assurance"],
-         f"Worked example on public data: the <a href=\"{PAGE['explorer']}\">Kenya Insurer Explorer</a>, every insurer's returns validated with {n(K['checks'])} checks."),
-        ("February to May 2021", "Research and Data Analyst", "Utawala Africa", "Where it started",
-         ["Data collection and analysis, questionnaire design, prioritisation and team leadership on research projects"], None),
-    ]
-    cv = "".join(f"""<div class="role"><div class="when">{w}<br>{loc}</div><div class="what"><h3>{t}, {org}</h3>
-<ul>{''.join(f'<li>{b}</li>' for b in bl)}</ul>{f'<p class="ex">{ex}</p>' if ex else ''}</div></div>""" for w, t, org, loc, bl, ex in roles)
     edu = [
         ("In progress", "MSc Data Science and Analytics", "Strathmore University, Business Analytics specialisation"),
         ("2025", "Software Engineering Certificate", "Moringa School"),
         ("2023", "BSc Actuarial Science", "Strathmore University"),
     ]
     rec = HACKATHONS
-    career = career_timeline(roles, edu, rec)
     rows = lambda items: "".join(f'<div class="role"><div class="when">{w}</div><div class="what"><h3>{t}</h3><p class="small" style="font-size:15px">{d}</p></div></div>' for w, t, d in items)
     prods = load_products()
     built = ""
     if prods:
-        built = '<section aria-labelledby="h-built"><div class="sechead"><span class="eyebrow">Built outside the day job</span><h2 id="h-built">Products</h2><p>Screenshots are on the <a href="/">home page</a>.</p></div><div class="cv">' + "".join(
+        built = '<section aria-labelledby="h-built"><div class="sechead"><span class="eyebrow">Side projects</span><h2 id="h-built">Products</h2><p>Screenshots are on the <a href="/">home page</a>.</p></div><div class="cv">' + "".join(
             f'<div class="role"><div class="when">{esc(p["name"])}</div><div class="what"><p>{esc(p["line"])}</p></div></div>' for p in prods) + "</div></section>"
     body = f"""<section aria-labelledby="h1">
 <span class="eyebrow">About</span>
 <h1 id="h1">Marion Peter</h1>
-<p class="lede">{esc(ROLE)}. I studied actuarial science at Strathmore, worked in data, pricing and reserving roles in Kenya and Mauritius, and am now completing an MSc in data science. The work I like best starts by checking whether the data can be trusted.</p>
+<p class="lede">{esc(ROLE)}. I studied actuarial science at Strathmore, trained in software engineering at Moringa School, and am now completing an MSc in data science and analytics. The work I like best starts by checking whether the data can be trusted.</p>
 </section>
-<section aria-labelledby="h-tl">
-<div class="sechead"><span class="eyebrow">At a glance</span><h2 id="h-tl">From research to reserving</h2></div>
-{career}
-</section>
-<section aria-labelledby="h-exp">
-<div class="sechead"><span class="eyebrow">Experience</span><h2 id="h-exp">Roles</h2>
-<p>Employer data stays with the employer. Each worked example below runs the role's core skill on public data instead.</p></div>
-<div class="cv">{cv}</div>
+<section aria-labelledby="h-work">
+<div class="sechead"><span class="eyebrow">What I work on</span><h2 id="h-work">Reserving, pricing and data</h2>
+<p>Each area with a worked example on public data and where to see it on this site. Every analysis names its data and method before its first finding.</p></div>
+<div class="cv">{about_work()}</div>
 </section>
 <section aria-labelledby="h-edu">
 <div class="sechead"><span class="eyebrow">Education</span><h2 id="h-edu">Training</h2></div>
@@ -1152,7 +1133,7 @@ def about():
 </section>
 {contact_block()}"""
     return layout("/about/", "About | Marion Peter",
-                  f"Marion Peter, {ROLE}: reserving, pricing and data roles in Kenya and Mauritius, BSc Actuarial Science, MSc Data Science and Analytics in progress.",
+                  f"Marion Peter, {ROLE}: reserving, pricing and data work on public data, BSc Actuarial Science, MSc Data Science and Analytics in progress.",
                   body, "about", og_title=f"Marion Peter, {ROLE}")
 
 
@@ -1170,27 +1151,23 @@ def ask_about():
     is copied from a page already on this site, and tools/check_ask.py fails if one is not on its page, so these
     answers never say more about Marion than the site already does."""
     yes = "Yes. The evidence on this site:"
-    reserving = "Reserving Analyst, MUA Mauritius and East Africa"
-    actuarial = "Actuarial Analyst, MUA Insurance (Kenya) Limited"
-    data_role = "Data Analyst, MUA Insurance (Kenya) Limited"
-    hil = ["Health IBNR Lab", "Paid and received triangles, chain ladder, Mack, Bornhuetter-Ferguson, an ODP bootstrap and an IFRS 17 liability for incurred claims view."]
+    hil =["Health IBNR Lab", "Paid and received triangles, chain ladder, Mack, Bornhuetter-Ferguson, an ODP bootstrap and an IFRS 17 liability for incurred claims view."]
     ifrs = next(c for c in CASES if c["slug"] == "ifrs17-measurement")
     dealer = next(c for c in CASES if c["slug"] == "dealer-revenue")
     agro = next(p for p in load_products() if p["name"] == "AgroShield")
     about_link = ["/about/", "About"]
     done = {
         "ibnr": dict(lead=yes, points=[
-            [[reserving, "Group-level IBNR reserve calculations across multiple entities"], *about_link, "/about/"],
-            [[reserving, "Reserve adequacy testing on the reserving methodology itself"], *about_link, "/about/"],
+            [["Reserving", WORK_RESERVING], *about_link, "/about/"],
             [hil, HIL_URL, APP_OPEN, "/"],
-            [["Kenya Reserve Check", RESERVE_LINE], RESERVE_URL, APP_OPEN, "/"]]),
+            [["Kenya Reserve Check", RESERVE_LINE], RESERVE_URL, APP_OPEN, "/"],
+            [["Worked example on public data: a chain ladder fitted on what was known at the end of 1994 and held against the next three years of payments."], *about_link, "/about/"]]),
         "ifrs17": dict(lead=yes, points=[
-            [[reserving, "IFRS 17 reporting support"], *about_link, "/about/"],
             [[ifrs["title"], ifrs["method"]], "/work/ifrs17-measurement/", "Read the case study", "/"],
             [hil, HIL_URL, APP_OPEN, "/"],
             [["Kenya Reserve Check", RESERVE_LINE], RESERVE_URL, APP_OPEN, "/"]]),
         "pricing": dict(lead=yes, points=[
-            [[actuarial, "Product and claims analysis to support pricing decisions"], *about_link, "/about/"],
+            [["Pricing", WORK_PRICING], *about_link, "/about/"],
             [[f"Worked example on public data: Buhlmann-Straub credibility across {CREDIBILITY['insurers']} US private motor insurers."], *about_link, "/about/"],
             [["AgroShield", agro["line"].split(". ")[0].rstrip(".") + "."], "/#agroshield", "AgroShield on the home page", "/"],
             [["Kenya Insurance Loss Map", f"On 2023 to 2025 experience, motor commercial premiums would need to rise {d1(K['rate_mc'], False)}% to break even."],
@@ -1208,7 +1185,6 @@ def ask_about():
         [["Health IBNR Lab", "R, Shiny, bslib and ChainLadder."], HIL_URL, APP_OPEN, "/"],
         [["Instalment Persistency Lab", "Decrement tables in SQL (DuckDB), survival checks in R, an early warning model and a product levers simulator."], IPL_URL, APP_OPEN, "/"],
         [["Kenya Reserve Check", RESERVE_TOOLS], RESERVE_URL, APP_OPEN, "/"],
-        [[data_role, "Power BI and Excel dashboards tracking KPIs and operational metrics"], *about_link, "/about/"],
         [[dealer["title"], dealer["method"]], "/work/dealer-revenue/", "Read the case study", "/"],
         [["M-Pesa Statement to Excel", MPESA_TOOLS], MPESA_URL, "Open the tool", "/"],
         [["Cargo Ops Lab", CARGO_TOOLS], *((CARGO_URL, APP_OPEN) if CARGO_LIVE else (CARGO_REPO, "Read the code")), "/"]])
