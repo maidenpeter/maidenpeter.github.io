@@ -72,7 +72,7 @@ Click a picture to open the page or app. The home page holds the same cards, in 
   <tr>
     <td width="33%" valign="top"><a href="https://maidenpeter.github.io/work/reserve-adequacy/"><img src="assets/shots/adequacy.webp" alt="Reserve adequacy test"></a><br><b>Reserve adequacy test</b><br><sub>Kenya's general insurers, from the regulator's quarterly claims statistics.</sub></td>
     <td width="33%" valign="top"><a href="https://instalment-persistency-lab.streamlit.app/"><img src="assets/shots/ipl.webp" alt="Instalment Persistency Lab"></a><br><b>Instalment Persistency Lab</b><br><sub>Pay-as-you-go health cover: who keeps paying, and what lapses cost.</sub></td>
-    <td width="33%" valign="top"></td>
+    <td width="33%" valign="top"><a href="https://kilimo-shield.streamlit.app/"><img src="assets/products/kilimoshield.jpg" alt="KilimoShield"></a><br><b>KilimoShield</b><br><sub>Parametric insurance for Kenyan mixed farms, priced ward by ward on ten years of weather.</sub></td>
   </tr>
 </table>
 
@@ -80,7 +80,7 @@ Click a picture to open the page or app. The home page holds the same cards, in 
 
 | Page | What it is |
 |---|---|
-| [`/`](https://maidenpeter.github.io/) | A chain ladder worked out in the page, then **Part I, Data analysis** (analysis 1, the Kenya series, and what a reinsurer would act on; analysis 2, claims settlement; Ask the data; the M-Pesa series, starting with the statement reader; aviation and marine, with Cargo Ops Lab and CargoShield; the dealer audit and two forecasting products) and **Part II, Actuarial analysis** (reserving: the Health IBNR Lab, Kenya Reserve Check and the IFRS 17 and reserve adequacy case studies; then product and pricing: the persistency app and AgroShield) |
+| [`/`](https://maidenpeter.github.io/) | A chain ladder worked out in the page, then **Part I, Data analysis** (analysis 1, the Kenya series, and what a reinsurer would act on; analysis 2, claims settlement; Ask the data; the M-Pesa series, starting with the statement reader; aviation and marine, with Cargo Ops Lab and CargoShield; the dealer audit and two forecasting products) and **Part II, Actuarial analysis** (reserving: the Health IBNR Lab, Kenya Reserve Check and the IFRS 17 and reserve adequacy case studies; then product and pricing: the persistency app and KilimoShield) |
 | [`/kenya-insurance/`](https://maidenpeter.github.io/kenya-insurance/) | Front page of the Kenya insurance series |
 | [`/ask/`](https://maidenpeter.github.io/ask/) | Ask the data: questions about the market, any insurer, the scorecard and reserving, answered in the browser |
 | [`/work/dealer-revenue/`](https://maidenpeter.github.io/work/dealer-revenue/) | Case study: a Kenyan dealer group's revenue counted twice (anonymised) |

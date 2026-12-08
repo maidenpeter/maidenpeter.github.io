@@ -71,7 +71,7 @@ ACTUARIAL_GROUPS = [
     group("reserving", "Reserving", [("/#hil", "Health IBNR Lab"), ("/#reserve-check", "Kenya Reserve Check"),
                                      ("/work/ifrs17-measurement/", "IFRS 17 measurement"),
                                      ("/work/reserve-adequacy/", "Reserve adequacy test")]),
-    group("product", "Product and pricing", [("/#ipl", "Persistency Lab"), ("/#agroshield", "AgroShield pricing")]),
+    group("product", "Product and pricing", [("/#ipl", "Persistency Lab"), ("/#kilimoshield", "KilimoShield pricing")]),
 ]
 
 # (key, numeral, title, short title for the phone bar, icon, home page anchor, one line of story,

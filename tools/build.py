@@ -194,7 +194,7 @@ def popout(pid, title, tag, body, img, alt):
 </div>"""
 
 
-PRODUCT_KEYS = {"AgroShield": ("agroshield", "Parametric crop insurance, pricing"),
+PRODUCT_KEYS = {"KilimoShield": ("kilimoshield", "Parametric farm insurance, pricing"),
                 "Mapema": ("mapema", "Drought early warning, forecasting"),
                 "Matchday Model": ("matchday", "Sports statistics, Dixon-Coles model"),
                 "CargoShield": ("cargoshield", "Air cargo risk and cover, aviation")}
@@ -205,13 +205,16 @@ def product_card(name):
     key, tag = PRODUCT_KEYS[name]
     img = f"/assets/products/{p['image']}"
     first = p["line"].split(". ")[0].rstrip(".") + "."
+    # a product with a live demo links to it; the others say there is nothing public to open yet
+    live = p.get("url")
+    badge = "" if live else '<span class="badge">No public link yet</span>\n'
+    opener = f'<a href="{live}">{APP_OPEN}</a>' if live else ""
     return f"""<article class="card" id="{key}">
 {thumb(img, pop="pop-" + key, label=name)}
-<span class="badge">No public link yet</span>
-<span class="tag">{tag}</span>
+{badge}<span class="tag">{tag}</span>
 <h3>{esc(name)}</h3>
 <p class="find">{esc(first)}</p>
-<div class="links"><button class="linkish" type="button" popovertarget="pop-{key}" aria-label="Read more about {esc(name)}">Read more</button></div>
+<div class="links">{opener}<button class="linkish" type="button" popovertarget="pop-{key}" aria-label="Read more about {esc(name)}">Read more</button></div>
 {popout("pop-" + key, name, tag, f"<p>{esc(p['line'])}</p>", img, p["alt"])}
 </article>"""
 
@@ -559,7 +562,7 @@ def pricing_section(num):
 <div class="sechead">{eb(num, "Product and pricing")}
 <h2 id="h-pricing">Who keeps paying, and what cover should cost</h2>
 <p>Built on synthetic books so every number can be published, with the assumptions on the page and tests behind them.</p></div>
-<div class="grid2">{ipl}{product_card("AgroShield")}</div>
+<div class="grid2">{ipl}{product_card("KilimoShield")}</div>
 </section>"""
 
 
@@ -1086,7 +1089,7 @@ def about_work():
          [(HIL_URL, "Health IBNR Lab"), (RESERVE_URL, "Kenya Reserve Check"), ("/work/reserve-adequacy/", "Reserve adequacy test"), ("/work/ifrs17-measurement/", "IFRS 17 measurement")]),
         ("Pricing", WORK_PRICING,
          f"Worked example on public data: Buhlmann-Straub credibility across {CREDIBILITY['insurers']} US private motor insurers. An insurer needs about US${CREDIBILITY['k_m']}m of five-year premium before its own experience earns half credibility; for the smaller half of insurers the blend predicted the next loss ratios {d1(CREDIBILITY['small_gain'], False)}% more accurately than their own experience.",
-         [(PAGE["lossmap"], "Kenya Insurance Loss Map"), (IPL_URL, "Instalment Persistency Lab"), ("/#agroshield", "AgroShield")]),
+         [(PAGE["lossmap"], "Kenya Insurance Loss Map"), (IPL_URL, "Instalment Persistency Lab"), ("/#kilimoshield", "KilimoShield")]),
         ("Data", WORK_DATA,
          f"Worked example on public data: the Kenya Insurer Explorer, every insurer's returns validated with {n(K['checks'])} checks.",
          [(PAGE["explorer"], "Kenya Insurer Explorer"), (MPESA_URL, "M-Pesa Statement to Excel"), ("/work/dealer-revenue/", "Dealer revenue audit")]),
@@ -1154,7 +1157,8 @@ def ask_about():
     hil =["Health IBNR Lab", "Paid and received triangles, chain ladder, Mack, Bornhuetter-Ferguson, an ODP bootstrap and an IFRS 17 liability for incurred claims view."]
     ifrs = next(c for c in CASES if c["slug"] == "ifrs17-measurement")
     dealer = next(c for c in CASES if c["slug"] == "dealer-revenue")
-    agro = next(p for p in load_products() if p["name"] == "AgroShield")
+    kilimo = next(p for p in load_products() if p["name"] == "KilimoShield")
+    kilimo_home = ["/#kilimoshield", "KilimoShield on the home page", "/"]
     about_link = ["/about/", "About"]
     done = {
         "ibnr": dict(lead=yes, points=[
@@ -1169,7 +1173,7 @@ def ask_about():
         "pricing": dict(lead=yes, points=[
             [["Pricing", WORK_PRICING], *about_link, "/about/"],
             [[f"Worked example on public data: Buhlmann-Straub credibility across {CREDIBILITY['insurers']} US private motor insurers."], *about_link, "/about/"],
-            [["AgroShield", agro["line"].split(". ")[0].rstrip(".") + "."], "/#agroshield", "AgroShield on the home page", "/"],
+            [["KilimoShield", kilimo["line"].split(". ")[0].rstrip(".") + "."], *kilimo_home],
             [["Kenya Insurance Loss Map", f"On 2023 to 2025 experience, motor commercial premiums would need to rise {d1(K['rate_mc'], False)}% to break even."],
              PAGE["lossmap"], "Open the Loss Map", "/"]]),
         "reinsurance": dict(lead=yes, points=[
@@ -1193,7 +1197,7 @@ def ask_about():
         [mpesa, MPESA_URL, "Open the tool", "/"],
         [["M-Pesa Statement to Excel", MPESA_ASK], MPESA_URL, "Open the tool", "/"],
         [["M-Pesa Statement to Excel", MPESA_DATA], "/#mpesa-series", "The M-Pesa series on the home page", "/"],
-        [["AgroShield", agro["line"].split(". ")[-1].rstrip(".") + "."], "/#agroshield", "AgroShield on the home page", "/"]])
+        [["KilimoShield", kilimo["line"].split(". ")[-1].rstrip(".") + "."], *kilimo_home]])
     rebuild = next(p for p in PRINCIPLES if p[0] == "Rebuild before analysing")
     pdfs = dict(lead=yes, points=[
         [list(rebuild), "/#method", "How I work", "/"],
@@ -1211,6 +1215,7 @@ def ask_about():
         [["Kenya Reserve Check", RESERVE_TAG], RESERVE_URL, APP_OPEN, "/"],
         [["M-Pesa Statement to Excel", MPESA_TAG], MPESA_URL, "Open the tool", "/"],
         ] + ([[["Cargo Ops Lab", CARGO_TAG], CARGO_URL, APP_OPEN, "/"]] if CARGO_LIVE else [])
+        + [[["KilimoShield", PRODUCT_KEYS["KilimoShield"][1]], kilimo["url"], APP_OPEN, "/"]]
         + [[[t], PAGE[k], "Open", "/"] for k, t in [("lossmap", "Kenya Insurance Loss Map"), ("structure", "Kenya Insurance Market Structure"), ("flows", "Kenya Reinsurance Flows"),
                                                     ("scorecard", "Kenya Cedant Scorecard"), ("explorer", "Kenya Insurer Explorer")]]
         + [[[c["title"]], f"/work/{c['slug']}/", "Read", "/"] for c in CASES])

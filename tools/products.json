@@ -1,11 +1,12 @@
 [
   {
-    "name": "AgroShield",
-    "line": "Parametric maize insurance for Kenyan smallholders, sold through SACCOs: a rainfall index triggers payouts and every pricing run can be reproduced. Shown on a fictional insurer with illustrative pricing; M-Pesa payment is simulated in the demo.",
-    "image": "agroshield.jpg",
-    "alt": "AgroShield underwriter portfolio page for a fictional demo insurer: policies written, sum insured, gross premium, exposure by ward and payout events.",
-    "source": "agroshield repo, src/agroshield_platform/web/static/img/shots/shot-uw-portfolio-1600.jpg",
-    "repo": ""
+    "name": "KilimoShield",
+    "line": "Parametric insurance for Kenyan mixed farms (maize, beans and dairy), sold through SACCOs: ten years of weather for five pilot wards price three payout layers, and a farmer's quote shows what each setting does to the price. Terms are illustrative and the SACCO data synthetic. KilimoRecon matches a messy M-Pesa paybill statement to SACCO members and allocates every shilling.",
+    "image": "kilimoshield.jpg",
+    "alt": "KilimoShield's first chapter for Njoro Ward, Nakuru County: the cover would have paid in 6 of 20 seasons since 2015, with burn cost 5.11%, a premium rate of 8.6% at a 60% target loss ratio and 2019 the worst year.",
+    "source": "kilimo-shield app run locally from the repo at 3a5782b, chapter 1 first screen at 1280 x 800, captured 8 December 2026",
+    "repo": "https://github.com/maidenpeter/kilimo-shield",
+    "url": "https://kilimo-shield.streamlit.app/"
   },
   {
     "name": "Mapema",
