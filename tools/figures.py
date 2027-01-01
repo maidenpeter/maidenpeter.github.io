@@ -256,8 +256,8 @@ MPESA_REPO = "https://github.com/maidenpeter/mpesa-statement-to-excel"
 # ----------------------------------------------------------------- Placings
 # Stated by Marion, 14 November 2026; "risk modeling" is her wording for the 2026 challenge (8 December 2026).
 HACKATHONS = [
-    ("2026", "Third place, Kenya Re 3rd AI4 Hackathon", "Risk modeling. Second runners-up nationally."),
-    ("2025", "Fourth place, Kenya Re AI4 Hackathon", "A decision support tool for triaging facultative reinsurance submissions."),
+    ("2026", "Third place, Kenya Re 3rd AI4I Hackathon", "Risk modeling. Second runners-up nationally."),
+    ("2025", "Fourth place, Kenya Re AI4Insurance Hackathon", "A decision support tool for triaging facultative reinsurance submissions."),
 ]
 
 # ------------------------------------------------- Kenya series: the story charts
