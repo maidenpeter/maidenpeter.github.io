@@ -27,6 +27,42 @@ PAGES = [("lossmap", "Loss map", "ira-kenya-insurance/page/kenya-insurance-loss-
          # analysis 2: one page, so it has no series strip
          ("claims", "Claims settlement", "ira-kenya-insurance/page/kenya-claims-settlement.html", ["ira-kenya-insurance/page/claims_template.html"])]
 
+NURU = (Path(__file__).resolve().parent.parent / "assets" / "nuru.css").read_text(encoding="utf-8")
+
+
+def theme_css(font_url=None):
+    """The NuruOps theme for the analysis pages, from assets/nuru.css: the typeface, the neutral and gold tokens
+    of both themes, and the navigation. The gain, loss and grade colors of the charts stay each page's own."""
+    font = re.search(r"@font-face\{.*?\}", NURU, re.S).group(0).replace('url("/assets/', f'url("{SITE}/assets/')
+    if font_url:
+        font = re.sub(r'url\("[^"]*"\)', f'url("{font_url}")', font)
+    keep = ("ground", "surface", "sunk", "ink", "ink-2", "muted", "rule", "rule-soft", "rule-strong", "accent", "accent-soft", "on-accent", "side")
+
+    def tokens(sel):
+        body = NURU[NURU.index(sel):]
+        body = body[body.index("{") + 1:body.index("}")]
+        return "".join(f"{m.group(0)};" for m in re.finditer(r"--([\w-]+):[^;]+", body) if m.group(1) in keep)
+
+    stack = '"Archivo","Helvetica Neue",Arial,sans-serif'
+    fonts = "".join(f"--{f}:{stack};" for f in ("serif", "ui", "display", "display-sc", "script", "label"))
+    nav = NURU[NURU.index("/* navigation */"):NURU.index("@media print")]
+    return f"""
+/* the NuruOps theme, from assets/nuru.css */
+{font}
+:root,:root[data-theme="dark"]{{{tokens(':root,:root[data-theme="dark"]')}}}
+:root[data-theme="light"]{{{tokens(':root[data-theme="light"],')}--series:#c77a00}}
+:root,:root[data-theme="light"],:root[data-theme="dark"]{{{fonts}--grain:none;--fox:transparent;--hatch-line:transparent}}
+body{{background-image:none}}body::before{{display:none}}
+h1,h2{{font-stretch:80%;font-weight:800;letter-spacing:-.012em;line-height:1.04}}
+h3{{font-stretch:88%;font-weight:700}}
+.mp-nm,.bn .v,.stat .v,.kpi .v{{font-stretch:80%;font-weight:800;letter-spacing:-.01em}}.mp-ch-line{{font-style:normal}}
+.eyebrow{{letter-spacing:0;text-transform:none;font-size:15px;font-weight:600;color:var(--accent)}}
+th,.stat .k{{letter-spacing:0;text-transform:none}}
+.sechead{{border-top:2.5px solid var(--ink)}}footer{{border-top:2.5px solid var(--ink)}}
+.panel,.detail,.stat,.seg,.seg button,.formula,.chip{{border-radius:0;outline:0}}
+{nav}"""
+
+
 # The side bar and series strip come from nav.py; these two only matter on the analysis pages.
 SUB_CSS = """
 .tip{z-index:40}
@@ -73,7 +109,7 @@ def between(s, a, b, new):
 
 def apply(path, key):
     s = orig = path.read_text(encoding="utf-8")
-    css = CSS_START + NAV_CSS + SUB_CSS + SIDE_CSS[key] + CSS_END
+    css = CSS_START + NAV_CSS + theme_css() + SUB_CSS + SIDE_CSS[key] + CSS_END
     if CSS_START in s:
         s = between(s, CSS_START, CSS_END, css)
     else:
@@ -89,6 +125,9 @@ def apply(path, key):
     else:
         s, n = OLD_JS.subn(lambda m: NAV_JS + "\n", s)
         assert n == 1, f"{path}: old theme script not found"
+    s = re.sub(r'<link rel="preconnect" href="https://fonts\.g[^>]*>\n|<link [^>]*https://fonts\.googleapis\.com/css2[^>]*>\n', "", s)
+    # light is the default; the reader's own choice is kept
+    s = s.replace("if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}", "document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')}")
     s = s.replace(".mp-head,.mp-sub,.wrap{position:relative;z-index:1}", ".mp-sub,.wrap{position:relative;z-index:1}")
     assert "mp-head" not in s, f"{path}: old header left behind"
     bad = sorted({c for c in s if ord(c) > 127} - set(orig))
@@ -97,6 +136,13 @@ def apply(path, key):
     print(f"{path}  ok")
 
 
+# the M-Pesa tool's own boxes and buttons, in the same frames as the rest
+MPESA_CSS = """
+.card,.drop,.btn,.sechead::before{border-radius:0;outline:0}
+.card{background:var(--surface);border:1.5px solid var(--rule-strong)}
+.sechead::before{display:none}
+.btn{font-weight:700}
+"""
 MPESA_REPO = "mpesa-statement-to-excel"
 GENERATED = "Written by tools/kenya_nav.py in maidenpeter.github.io from tools/nav.py; edit it there, not here."
 
@@ -115,6 +161,7 @@ def mpesa(root):
     s = between(s, HTML_START, HTML_END, html)
     js = re.fullmatch(r'<script id="mp-nav-js">(.*)</script>', NAV_JS, re.S).group(1)
     files = {page: s, repo / "lib" / "nav.css": f"/* The site navigation. {GENERATED} */\n" + NAV_CSS,
+             repo / "lib" / "nuru.css": f"/* The NuruOps theme. {GENERATED} */\n" + theme_css("../fonts/archivo.woff2").lstrip() + MPESA_CSS,
              repo / "lib" / "nav.js": f"/* The site navigation: theme switch, Back and the side bar. {GENERATED} */\n" + js + "\n"}
     for path, text in files.items():
         assert all(ord(c) < 128 for c in text), f"{path}: non-ASCII"

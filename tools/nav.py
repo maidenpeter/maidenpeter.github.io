@@ -124,18 +124,18 @@ def icon(name, cls="mp-ic"):
 
 # The NuruOps gem, facet by facet in the order the light moves over it (see mp-lit in assets/nuru.css).
 SEAL = """<svg class="mp-seal" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#1c1100" stroke-width="3" stroke-linejoin="round">
-<path style="--i:0" d="M5 47 28 66 50 96Z" fill="#6f4300"/>
-<path style="--i:1" d="M50 50 28 66 50 96Z" fill="#b36b00"/>
-<path style="--i:2" d="M50 50 72 66 50 96Z" fill="#855200"/>
-<path style="--i:3" d="M95 47 72 66 50 96Z" fill="#5a3600"/>
-<path style="--i:4" d="M95 47 50 50 72 66Z" fill="#9c6200"/>
-<path style="--i:5" d="M5 47 50 50 28 66Z" fill="#c77a00"/>
-<path style="--i:6" d="M5 47 27 34.5 50 50Z" fill="#f0aa24"/>
-<path style="--i:7" d="M95 47 73 34.5 50 50Z" fill="#c77a00"/>
-<path style="--i:8" d="M50 4 95 47 73 34.5Z" fill="#ec9a05"/>
-<path style="--i:9" d="M50 4 5 47 27 34.5Z" fill="#ffcf74"/>
-<path style="--i:10" d="M50 4 73 34.5 50 50Z" fill="#ffc24a"/>
-<path style="--i:11" d="M50 4 27 34.5 50 50Z" fill="#ffdf9d"/>
+<path d="M5 47 28 66 50 96Z" fill="#6f4300"/>
+<path d="M50 50 28 66 50 96Z" fill="#b36b00"/>
+<path d="M50 50 72 66 50 96Z" fill="#855200"/>
+<path d="M95 47 72 66 50 96Z" fill="#5a3600"/>
+<path d="M95 47 50 50 72 66Z" fill="#9c6200"/>
+<path d="M5 47 50 50 28 66Z" fill="#c77a00"/>
+<path d="M5 47 27 34.5 50 50Z" fill="#f0aa24"/>
+<path d="M95 47 73 34.5 50 50Z" fill="#c77a00"/>
+<path d="M50 4 95 47 73 34.5Z" fill="#ec9a05"/>
+<path d="M50 4 5 47 27 34.5Z" fill="#ffcf74"/>
+<path d="M50 4 73 34.5 50 50Z" fill="#ffc24a"/>
+<path d="M50 4 27 34.5 50 50Z" fill="#ffdf9d"/>
 </g></svg>"""
 
 

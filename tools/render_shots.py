@@ -3,7 +3,7 @@
     python tools/render_shots.py [--repos ..] [--apps "../../Streamlit Projects"] [--only flows,lossmap]
 
 Pages on this site and in the three Kenya repositories are served locally the way GitHub Pages
-serves them, opened in Chrome (this site on its light theme, the Kenya pages on their dark one) with the side bar hidden, and captured at the
+serves them, opened in Chrome on the light theme with the side bar hidden, and captured at the
 chart that best shows what the page does. The two apps are taken from the screenshots in their
 own project folders, and the M-Pesa tool, Cargo Ops Lab and Kenya Reserve Check from the README screenshots in their repositories.
 Everything is written to assets/shots/<id>.webp at 960 x 600.
@@ -98,7 +98,10 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch(channel="chrome") if not os.environ.get("CHROME") else p.chromium.launch(executable_path=os.environ["CHROME"])
         ctx = b.new_context(viewport={"width": 1280, "height": 800})
-        ctx.add_init_script("try{localStorage.setItem('mp-theme',location.pathname.indexOf('/ira-')===0?'dark':'light')}catch(e){}")
+        ctx.add_init_script("try{localStorage.setItem('mp-theme','light')}catch(e){}")
+        # the Kenya pages take the typeface from the live site; here it comes from this repository
+        ctx.route("**/assets/fonts/archivo.woff2", lambda r: r.fulfill(
+            path=str(ROOT / "assets" / "fonts" / "archivo.woff2"), headers={"access-control-allow-origin": "*", "content-type": "font/woff2"}))
         pg = ctx.new_page()
         for name, path, y in PAGES:
             if only and name not in only:
