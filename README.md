@@ -5,7 +5,7 @@
 <h1 align="center">Marion Peter</h1>
 
 <p align="center">
-  <b>Data & Actuarial Engineer. Insurance and reinsurance analysis built from public data,<br>
+  <b>Innovation and Analytics, NuruOps Limited. Insurance and reinsurance analysis built from public data,<br>
   where every number on a page can be traced back to the file it came from.</b>
 </p>
 
@@ -57,7 +57,7 @@ Click a picture to open the page or app. The home page holds the same cards, in 
   <tr>
     <td width="33%" valign="top"><a href="https://maidenpeter.github.io/mpesa-statement-to-excel/"><img src="assets/shots/mpesa.webp" alt="M-Pesa Statement to Excel"></a><br><b>M-Pesa Statement to Excel</b><br><sub>M-Pesa PDF statements into a checked Excel workbook, in the browser, with nothing uploaded.</sub></td>
     <td width="33%" valign="top"><a href="https://cargo-ops-lab.streamlit.app/"><img src="assets/shots/cargo-ops.webp" alt="Cargo Ops Lab"></a><br><b>Cargo Ops Lab</b><br><sub>A simulated import cargo terminal: late freight, early warning and staffing the floor.</sub></td>
-    <td width="33%" valign="top"><a href="https://maidenpeter.github.io/work/dealer-revenue/"><img src="assets/shots/dealer.webp" alt="Dealer revenue audit"></a><br><b>Dealer revenue audit</b><br><sub>A Kenyan dealer group's revenue counted twice. An anonymised case study.</sub></td>
+    <td width="33%" valign="top"><a href="https://maidenpeter.github.io/work/dealer-revenue/"><img src="assets/shots/dealer.webp" alt="Dealer revenue audit"></a><br><b>Dealer revenue audit</b><br><sub>A Kenyan dealer group's revenue counted twice. An anonymized case study.</sub></td>
   </tr>
 </table>
 
@@ -83,7 +83,7 @@ Click a picture to open the page or app. The home page holds the same cards, in 
 | [`/`](https://maidenpeter.github.io/) | A chain ladder worked out in the page, then **Part I, Data analysis** (analysis 1, the Kenya series, and what a reinsurer would act on; analysis 2, claims settlement; Ask the data; the M-Pesa series, starting with the statement reader; aviation and marine, with Cargo Ops Lab and CargoShield; the dealer audit and two forecasting products) and **Part II, Actuarial analysis** (reserving: the Health IBNR Lab, Kenya Reserve Check and the IFRS 17 and reserve adequacy case studies; then product and pricing: the persistency app and KilimoShield) |
 | [`/kenya-insurance/`](https://maidenpeter.github.io/kenya-insurance/) | Front page of the Kenya insurance series |
 | [`/ask/`](https://maidenpeter.github.io/ask/) | Ask the data: questions about the market, any insurer, the scorecard and reserving, answered in the browser |
-| [`/work/dealer-revenue/`](https://maidenpeter.github.io/work/dealer-revenue/) | Case study: a Kenyan dealer group's revenue counted twice (anonymised) |
+| [`/work/dealer-revenue/`](https://maidenpeter.github.io/work/dealer-revenue/) | Case study: a Kenyan dealer group's revenue counted twice (anonymized) |
 | [`/work/ifrs17-measurement/`](https://maidenpeter.github.io/work/ifrs17-measurement/) | Case study: IFRS 17 discounting and risk adjustment on US industry triangles |
 | [`/work/reserve-adequacy/`](https://maidenpeter.github.io/work/reserve-adequacy/) | Case study: a reserve adequacy test on Kenya's general insurers, from the regulator's quarterly claims statistics (the old `/work/valuation-adequacy/` redirects here) |
 | [`/about/`](https://maidenpeter.github.io/about/) | About: reserving, pricing and data work, each with a worked example and where to see it on the site; education, placings, products and tools |
@@ -121,20 +121,20 @@ Answers that name an insurer say the figures come from unaudited returns and are
 
 Static HTML, no framework. `tools/build.py` writes every page from one layout, so the head, navigation, footer and theme script are written once.
 
-**Look.** `assets/site.css` holds the tokens for two themes, ink (dark, the default) and paper (light), with gold for emphasis, teal for gain and oxblood for loss. A copperplate layer matches the Kenya series plates: a grained, foxed ground, IM Fell English for headings, Old Standard TT for labels, Pinyon Script in the name line, double-ruled frames and hatched bars. Charts are plain HTML and CSS from `tools/viz.py` and `assets/viz.css`, and each has a table of its numbers.
+**Look.** The NuruOps theme: a gold field, ink type, one typeface (Archivo, served from `assets/fonts/` under the SIL Open Font License) and diagonal cuts taken from the gem. `assets/site.css` holds the layout, and `assets/nuru.css`, loaded last, holds the colors, type and frames for the light theme (the default) and the dark one. Charts are plain HTML and CSS from `tools/viz.py` and `assets/viz.css`, and each has a table of its numbers.
 
-**Readability.** The site is written for readers who may need larger, clearer text. In the paper theme every text colour reaches 7:1 contrast on the page and on panels (the stronger WCAG level). Labels are 13px or more and reading text 15px or more, set in a readability block at the end of `assets/site.css` and `assets/viz.css`.
+**Readability.** The site is written for readers who may need larger, clearer text. Labels are 13px or more and reading text 15px or more, and `check_ask_page.py` tests the contrast of the answers in both themes.
 
 **Navigation.** Written once in `tools/nav.py` and on screen on every page:
 
-- a top bar with the MP seal, the name and the role in the middle, where the reader is on the left ("I Data analysis / Kenya series / Loss map", following the section being read on the home page), and the theme switch and GitHub on the right;
+- a top bar with the NuruOps gem, the name and the role in the middle, where the reader is on the left ("I Data analysis / Kenya series / Loss map", following the section being read on the home page), and the theme switch and GitHub on the right;
 - a side bar with Back, Home, the two chapters, Ask the data, About and Contact. Data analysis is grouped by industry, and each group folds away: **Insurance**, which holds numbered analyses (**1 Kenya series**, its pages numbered 01 to 06, and **2 Claims settlement**), **Finances** (**3 M-Pesa series**, its first analysis the statement reader), **Aviation and marine** (Cargo Ops Lab and CargoShield) and **Automotive** (the dealer revenue audit). Actuarial analysis is grouped the same way: **Reserving** and **Product and pricing**. Every label keeps to one line, group, page and analysis numeral start on one indent, and a folded group shows how many pages it holds;
 - on Kenya pages, a labelled series strip held under the top bar (shorter labels where six full names do not fit, scrolling on phones);
 - on phones, the same links in a bar along the bottom, with each chapter opening as a sheet.
 
 The build writes the navigation's CSS to `assets/nav.css`. `tools/kenya_nav.py` writes the same navigation, a skip link and (on the Kenya series pages) the series strip into the Kenya analysis pages, inline, between `mp-nav` markers, so it can be run again whenever `nav.py` changes.
 
-**Screenshots and pop-outs.** Every card that links somewhere carries a screenshot from `assets/shots/`, made by `tools/render_shots.py`. Work with no public link yet opens a pop-out (the `popover` attribute, so no script is needed) with a larger screenshot and the explanation. The pictures in this README are those same screenshots, plus the seal and the home page in `assets/readme/`.
+**Screenshots and pop-outs.** Every card that links somewhere carries a screenshot from `assets/shots/`, made by `tools/render_shots.py`. Work with no public link yet opens a pop-out (the `popover` attribute, so no script is needed) with a larger screenshot and the explanation. The pictures in this README are those same screenshots, plus the gem and the home page in `assets/readme/`.
 
 **The triangle.** The home page runs a volume-weighted chain ladder on the six NAIC Schedule P paid triangles in `tools/cas_triangles.json`, the same data as the IFRS 17 case study. The build computes it in Python, so the page reads correctly without JavaScript, and the page then recomputes it and fills the projected corner one calendar year at a time.
 
@@ -171,7 +171,7 @@ python tools/kenya_nav.py --repos ..       # the navigation inside the Kenya ana
 
 **On every push,** GitHub Actions rebuilds the site and fails if the committed pages differ from the build, then runs the text and link checks and `check_ask.py` on the committed figures.
 
-**Offline or without Chrome,** set `CHROME` to the browser binary and `FONTS_DIR` to a folder of the EB Garamond, IBM Plex Sans Condensed, IM Fell English, IM Fell English SC, Pinyon Script and Old Standard TT `.woff2` files.
+**Without an installed Chrome,** set `CHROME` to the browser binary.
 
 **Earlier case studies.** `check_figures.py` also checks them when their output files are listed in `tools/local_paths.json`, which stays out of git because the client work is private.
 

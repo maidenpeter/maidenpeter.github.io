@@ -1,6 +1,6 @@
 """Charts for maidenpeter.github.io, written as plain HTML and CSS.
 
-No JavaScript and no images: each chart reflows on a phone, follows the ink and paper themes
+No JavaScript and no images: each chart reflows on a phone, follows the light and dark themes
 through the tokens in assets/site.css, and prints. Styles are in assets/viz.css.
 
 Colour does one job per chart. Teal (--gain) and oxblood (--loss) carry polarity: profit or

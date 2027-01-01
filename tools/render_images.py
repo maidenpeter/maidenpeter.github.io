@@ -16,11 +16,14 @@ from PIL import Image
 
 ROOT = build.ROOT
 CSS = (ROOT / "assets" / "site.css").as_uri()
+THEME = (ROOT / "assets" / "nuru.css").as_uri()
+FONT = (ROOT / "assets" / "fonts" / "archivo.woff2").as_uri()
 
-OG = f"""<!doctype html><html><head><meta charset="utf-8">
-<link rel="stylesheet" href="{build.FONTS}"><link rel="stylesheet" href="{CSS}">
+OG = f"""<!doctype html><html data-theme="light"><head><meta charset="utf-8">
+<link rel="stylesheet" href="{CSS}"><link rel="stylesheet" href="{THEME}">
 <style>
-body{{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--ground)}}
+@font-face{{font-family:"Archivo";src:url("{FONT}") format("woff2");font-weight:100 900;font-stretch:62% 125%}}
+body{{margin:0;width:1200px;height:630px;overflow:hidden;background:#f5ae2e!important;--accent:#1c1100;--ink-2:#2b1b00;--rule:rgba(28,17,0,.4)}}
 .og{{display:grid;grid-template-columns:470px 1fr;gap:40px;padding:48px 56px;height:100%;align-items:center}}
 .og h1{{font-size:50px;line-height:1.04;margin:10px 0 16px}}
 .og .lede{{font-size:22px}}
@@ -32,7 +35,7 @@ body{{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--ground
 <div><span class="eyebrow">Kenya general insurance, 2018 to 2025</span>
 <h1>Motor lost {build.ksh(-K['uw_motor'])}. Every other class made {build.ksh(K['uw_other'])}.</h1>
 <p class="lede">Every insurer, every quarter, rebuilt from the regulator's returns and checked {build.n(K['checks'])} times.</p>
-<p class="who">Marion Peter, {build.esc(build.ROLE)}</p></div>
+<p class="who">Marion Peter, {build.esc(build.ROLE)}, NuruOps Limited</p></div>
 <div class="panel"><h3>Underwriting result by class, KSh bn</h3>{build.class_chart()}</div>
 </div></body></html>"""
 
@@ -46,9 +49,6 @@ def main():
         b = (p.chromium.launch(executable_path=os.environ["CHROME"]) if os.environ.get("CHROME")
              else p.chromium.launch(channel="chrome"))
         ctx = b.new_context(viewport={"width": 1200, "height": 630})
-        if os.environ.get("FONTS_DIR"):
-            from screenshots import local_fonts
-            local_fonts(ctx, Path(os.environ["FONTS_DIR"]))
         pg = ctx.new_page()
         (tmp / "og.html").write_text(OG, encoding="utf-8")
         pg.goto((tmp / "og.html").as_uri())

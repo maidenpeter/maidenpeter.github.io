@@ -21,7 +21,7 @@ import json
 
 SITE = "https://maidenpeter.github.io"
 GH = "https://github.com/maidenpeter"
-ROLE = "Data & Actuarial Engineer"
+ROLE = "Innovation and Analytics"
 
 KENYA = {  # the Kenya series pages, in reading order: (path, label in the side bar, label in the strip)
     "overview": ("/kenya-insurance/", "Overview", "Overview"),
@@ -122,20 +122,21 @@ def icon(name, cls="mp-ic"):
             f'<path d="{ICONS[name]}"/>{fill}</svg>')
 
 
-# The seal: an engraved monogram, double ruled, with a beaded ring and a hatched ground.
-# The beaded ring turns a little when the pointer is over the name.
-SEAL = """<svg class="mp-seal" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-<defs><pattern id="mp-hatch" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v2.6" stroke="currentColor" stroke-width=".55"/></pattern></defs>
-<circle cx="32" cy="32" r="30.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="32" cy="32" r="28.3" fill="none" stroke="currentColor" stroke-width=".5"/>
-<circle class="mp-beads" cx="32" cy="32" r="25.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0 3.377"/>
-<circle cx="32" cy="32" r="23.2" fill="url(#mp-hatch)" fill-opacity=".22" stroke="currentColor" stroke-width=".8"/>
-<circle cx="32" cy="32" r="21.6" fill="none" stroke="currentColor" stroke-width=".35"/>
-<path d="M32 13.4l1.7 1.7-1.7 1.7-1.7-1.7z" fill="currentColor"/>
-<text x="32" y="40.6" text-anchor="middle"><tspan>M</tspan><tspan dx="-2.4">P</tspan></text>
-<path d="M21.5 46.6h8M34.5 46.6h8" stroke="currentColor" stroke-width=".7" stroke-linecap="round"/>
-<path d="M32 44.5l2.1 2.1-2.1 2.1-2.1-2.1z" fill="currentColor"/>
-</svg>"""
+# The NuruOps gem, facet by facet in the order the light moves over it (see mp-lit in assets/nuru.css).
+SEAL = """<svg class="mp-seal" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="#1c1100" stroke-width="3" stroke-linejoin="round">
+<path style="--i:0" d="M5 47 28 66 50 96Z" fill="#6f4300"/>
+<path style="--i:1" d="M50 50 28 66 50 96Z" fill="#b36b00"/>
+<path style="--i:2" d="M50 50 72 66 50 96Z" fill="#855200"/>
+<path style="--i:3" d="M95 47 72 66 50 96Z" fill="#5a3600"/>
+<path style="--i:4" d="M95 47 50 50 72 66Z" fill="#9c6200"/>
+<path style="--i:5" d="M5 47 50 50 28 66Z" fill="#c77a00"/>
+<path style="--i:6" d="M5 47 27 34.5 50 50Z" fill="#f0aa24"/>
+<path style="--i:7" d="M95 47 73 34.5 50 50Z" fill="#c77a00"/>
+<path style="--i:8" d="M50 4 95 47 73 34.5Z" fill="#ec9a05"/>
+<path style="--i:9" d="M50 4 5 47 27 34.5Z" fill="#ffcf74"/>
+<path style="--i:10" d="M50 4 73 34.5 50 50Z" fill="#ffc24a"/>
+<path style="--i:11" d="M50 4 27 34.5 50 50Z" fill="#ffdf9d"/>
+</g></svg>"""
 
 
 def where_html(crumbs, base=""):
@@ -259,7 +260,7 @@ def nav_html(path, section=None, base="", up="/", where=None):
     return f"""<header class="mp-top">
 <nav class="mp-where" aria-label="You are here"{live}>{where_html(crumbs, base)}</nav>
 <a class="mp-brand" href="{base}/">{SEAL}<span class="mp-who"><b class="mp-nm">Marion Peter</b><span class="mp-role">{html.escape(ROLE)}</span></span></a>
-<div class="mp-tools"><button class="mp-theme" type="button" hidden>{icon("theme")}<span class="mp-l">Paper theme</span></button><a class="mp-gh" href="{GH}" aria-label="GitHub" title="GitHub">{icon("code")}<span class="mp-l">GitHub</span></a></div>
+<div class="mp-tools"><button class="mp-theme" type="button" hidden>{icon("theme")}<span class="mp-l">Dark theme</span></button><a class="mp-gh" href="{GH}" aria-label="GitHub" title="GitHub">{icon("code")}<span class="mp-l">GitHub</span></a></div>
 </header>
 <div class="mp-side"><nav class="mp-nav" aria-label="Main">{back}{links}</nav></div>"""
 
@@ -290,7 +291,7 @@ var sl=document.querySelector('.mp-sub-list');if(sl){var sc=sl.querySelector('a[
 if(matchMedia('(min-width:861px) and (max-height:780px)').matches)each('.mp-side .mp-grp[open]',function(g){if(!g.querySelector('[aria-current]'))g.open=false});
 var b=document.querySelector('.mp-theme');if(b){var l=b.querySelector('.mp-l');
 var cur=function(){return d.getAttribute('data-theme')||'dark'};
-var lab=function(){var c=cur();l.textContent=c==='dark'?'Paper theme':'Ink theme';b.setAttribute('aria-label','Switch to '+(c==='dark'?'paper':'ink')+' theme')};
+var lab=function(){var c=cur();l.textContent=c==='dark'?'Light theme':'Dark theme';b.setAttribute('aria-label','Switch to the '+(c==='dark'?'light':'dark')+' theme')};
 b.hidden=false;b.addEventListener('click',function(){var x=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',x);try{localStorage.setItem('mp-theme',x)}catch(e){}lab()});lab()}
 var touched=false;['wheel','touchstart','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){touched=true},{once:true,passive:true})});
 var ready=function(){var h=location.hash,t=null;try{t=h&&document.getElementById(decodeURIComponent(h.slice(1)))}catch(e){}if(t&&!touched)t.scrollIntoView();d.classList.add('mp-ready')};

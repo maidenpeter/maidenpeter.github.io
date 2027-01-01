@@ -34,24 +34,6 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         super().send_error(code, message, explain)
 
 
-def local_fonts(ctx, folder):
-    """Offline machines: serve the typefaces from local woff2 files (for example the
-    @fontsource npm packages) instead of Google Fonts. FONTS_DIR holds the .woff2 files;
-    a face whose file is missing falls back to the next family in the stack."""
-    faces = [("EB Garamond", "eb-garamond", w, st) for w in (400, 500, 600) for st in ("normal", "italic")]
-    faces += [("IBM Plex Sans Condensed", "ibm-plex-sans-condensed", w, "normal") for w in (400, 500, 600)]
-    faces += [("IM Fell English", "im-fell-english", 400, st) for st in ("normal", "italic")]
-    faces += [("IM Fell English SC", "im-fell-english-sc", 400, "normal"), ("Pinyon Script", "pinyon-script", 400, "normal")]
-    faces += [("Old Standard TT", "old-standard-tt", w, st) for w, st in ((400, "normal"), (400, "italic"), (700, "normal"))]
-    faces = [x for x in faces if (folder / f"{x[1]}-latin-{x[2]}-{x[3]}.woff2").exists()]
-    css = "".join(f"@font-face{{font-family:'{f}';font-style:{st};font-weight:{w};font-display:swap;"
-                  f"src:url(https://fonts.gstatic.com/local/{slug}-latin-{w}-{st}.woff2) format('woff2')}}"
-                  for f, slug, w, st in faces)
-    ctx.route("https://fonts.googleapis.com/**", lambda r: r.fulfill(status=200, content_type="text/css", body=css))
-    ctx.route("https://fonts.gstatic.com/local/**", lambda r: r.fulfill(
-        status=200, content_type="font/woff2", body=(folder / r.request.url.rsplit("/", 1)[1]).read_bytes()))
-
-
 def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("screenshots")
     out.mkdir(parents=True, exist_ok=True)
@@ -65,10 +47,8 @@ def main():
             for scheme in ("light", "dark"):
                 ctx = b.new_context(viewport={"width": width, "height": 900}, color_scheme=scheme,
                                     device_scale_factor=1)
-                # the site defaults to the ink (dark) theme; "light" means the paper theme
+                # the site defaults to the light theme
                 ctx.add_init_script(f"try{{localStorage.setItem('mp-theme','{scheme}')}}catch(e){{}}")
-                if os.environ.get("FONTS_DIR"):
-                    local_fonts(ctx, Path(os.environ["FONTS_DIR"]))
                 for path in PAGES:
                     pg = ctx.new_page()
                     errs = []

@@ -1,0 +1,158 @@
+/* The NuruOps theme: gold field, ink type, one typeface, diagonal cuts taken from the gem.
+   Loaded after site.css, nav.css and viz.css, so it has the last word on color, type and frames.
+   Light is the default; dark is one click away and remembered. */
+@font-face{font-family:"Archivo";src:url("/assets/fonts/archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+
+:root,:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#1c1100; --surface:#2a1a02; --sunk:#130b00;
+  --ink:#fff1cf; --ink-2:#ecd9ae; --muted:#cdb584;
+  --rule:rgba(255,210,122,.24); --rule-soft:rgba(255,210,122,.13); --rule-strong:rgba(255,210,122,.48);
+  --accent:#f5ae2e; --accent-soft:rgba(245,174,46,.13); --on-accent:#1c1100;
+  --gain:#ffd27a; --loss:#c77a00; --gain-ink:#ffd27a; --loss-ink:#f0a23c; --on-loss:#1c1100;
+  --shade:rgba(179,107,0,.3); --cell:255,210,122; --mark:#c77a00;
+  --vz-ctx:#6b5222; --vz-neu:#a98a4c; --vz-band:rgba(255,210,122,.09);
+  --side:#130b00;
+}
+:root[data-theme="light"],
+main > section:first-child :is(.panel,.tri-panel,.ask-a),
+.contact li a{
+  --ground:#fffaf0; --surface:#ffffff; --sunk:#fff1cf;
+  --ink:#1c1100; --ink-2:#3d2a08; --muted:#5c4415;
+  --rule:rgba(28,17,0,.18); --rule-soft:rgba(28,17,0,.10); --rule-strong:rgba(28,17,0,.55);
+  --accent:#6f4300; --accent-soft:rgba(245,174,46,.24); --on-accent:#ffffff;
+  --gain:#dd8c06; --loss:#1c1100; --gain-ink:#855200; --loss-ink:#1c1100; --on-loss:#ffffff;
+  --shade:rgba(28,17,0,.14); --cell:28,17,0; --mark:#f5ae2e;
+  --vz-ctx:#d9c8a0; --vz-neu:#a98a4c; --vz-band:rgba(245,174,46,.18);
+  --side:#fff1cf;
+}
+:root[data-theme="light"]{color-scheme:light}
+:root,:root[data-theme="light"],:root[data-theme="dark"]{
+  --serif:"Archivo","Helvetica Neue",Arial,sans-serif; --ui:var(--serif); --display:var(--serif);
+  --display-sc:var(--serif); --script:var(--serif); --label:var(--serif);
+  --grain:none; --fox:transparent; --hatch:transparent;
+}
+
+/* type */
+body{font-size:17.5px;line-height:1.55;background-image:none}
+body::before{display:none}
+h1,h2,.part-card b,.pop-body h3,.part-num,.mp-nm{font-stretch:80%;font-weight:800;letter-spacing:-.012em}
+h1{line-height:1}
+h2{line-height:1.06}
+.hero h1{font-size:clamp(40px,4.8vw,66px)}
+h3,.shot figcaption b,.pager b{font-stretch:88%;font-weight:700}
+.big,.proof b,.tri-read b,.ask-nums dd{font-stretch:80%;font-weight:800;letter-spacing:-.01em}
+.eyebrow,.tag,.step b,.facts span,.tri-read span,.contact li span,.badge,.role .when,.pager span,.vz-tl-group,
+.vz-quad,.vz-grades tr.vz-div th,table.data th,.ask-who,.ask-act-t,.ask-tab,.ask-nums dt,.ask-teaser a::before,.thumb .cue{
+  letter-spacing:0;text-transform:none;font-size:15px;font-weight:600}
+.eyebrow{color:var(--accent)}
+.eyebrow i{font-weight:800;margin-right:8px}
+.btn,.ask-send,.ask-go{letter-spacing:0;font-weight:700}
+.card .find,.apps .card .find{font-size:18px}
+.mp-ch-line{font-style:normal}
+
+/* frames: one line, square corners */
+.panel,.tri-panel,.card,.proof,.facts,.next,.part-card,.pager a,.ask-teaser a,.ask-a,.pop{outline:0;border:0;border-radius:0}
+.panel,.tri-panel,.ask-a{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--rule-strong)}
+.card{padding:0 0 8px;background:transparent}
+.grid2,.grid3,.apps{gap:44px 32px}
+.card:hover{border-color:transparent}
+.thumb{padding:0;border:0;background:var(--sunk);margin-bottom:8px}
+.thumb img{border:0;box-shadow:0 0 0 1px var(--rule)}
+.thumb::after{inset:0;background:linear-gradient(to top,rgba(28,17,0,.5),transparent 50%)}
+.thumb .cue{right:0;bottom:0;background:#f5ae2e;color:#1c1100}
+.shot .frame{padding:0;border:0;border-radius:0}
+.btn,.badge,.ask-pill,.ask-composer,.ask-send,.ask-q,.part-chips a,.ask-go,.ask-acts{border-radius:0}
+.badge.live{border-color:transparent;background:#f5ae2e;color:#1c1100}
+.badge{padding:3px 10px}
+section > .sechead,section > .kenya-head{border-top:2.5px solid var(--ink);padding-top:18px}
+section > .sechead::before,section > .kenya-head::before{display:none}
+.pager{border-top:2.5px solid var(--ink)}
+.pager a,.ask-teaser a{background:var(--sunk)}
+.pager a:hover,.ask-teaser a:hover,.part-card:hover,.part-card:focus-visible{background:#ffd27a;color:#1c1100}
+.pager a:hover *,.ask-teaser a:hover *,.ask-teaser a:hover::before,.part-card:hover *,.part-card:focus-visible *{color:#1c1100}
+.facts,.proof{background:transparent;gap:0;overflow:visible}
+.facts div,.proof div{background:transparent;border-top:2.5px solid var(--ink);padding:14px 20px 14px 0}
+.proof{gap:0 28px}.proof div{padding-right:0}
+.facts{gap:0 28px}
+.note{border-left:0;background:var(--accent-soft)}
+.tri-read,.tri-read div{border-radius:0}
+.tri-tabs button{border-radius:0}
+.part-card{background:var(--sunk)}
+.part-card .part-num{font-size:54px}
+
+/* charts: flat color, no engraving */
+.bars .bar,.share .t i,.colbars i,.rank .zone{background-image:none!important}
+.bars .bar.neg,.bars .bar.pos{box-shadow:none;border-radius:0}
+.vz-col.up,.vz-col.dn,.vz-seg,.vz-grades td,.colbars i{border-radius:0}
+.vz-grades td.g-E,.vz-key i.g-E{background:var(--loss);color:var(--on-loss)}
+
+/* full-width bands with a diagonal cut. The side bar sits on top of the left edge. */
+main > section:first-child,section.part,section.contact{
+  position:relative;box-shadow:0 0 0 100vmax var(--band);background:var(--band);
+  clip-path:polygon(-100vmax var(--cut-t),calc(100% + 100vmax) var(--cut-t2),calc(100% + 100vmax) calc(100% - 34px),-100vmax 100%);
+  --cut-t:0px;--cut-t2:0px}
+main > section:first-child{
+  --band:#f5ae2e; --ink:#1c1100; --ink-2:#2b1b00; --muted:#3d2605; --accent:#1c1100; --on-accent:#ffd27a;
+  --accent-soft:rgba(28,17,0,.08); --rule:rgba(28,17,0,.3); --rule-strong:rgba(28,17,0,.7); --rule-soft:rgba(28,17,0,.16);
+  --gain-ink:#1c1100; --loss-ink:#1c1100; --sunk:#ffd27a;
+  --cut-t:-400px;--cut-t2:-400px;color:#1c1100;padding-bottom:clamp(70px,8vw,104px)}
+main > section:first-child > .kenya-head{border-top:0;padding-top:0}
+main > section:first-child :is(.panel,.tri-panel){color:#1c1100;box-shadow:none}
+main > section:first-child > .facts div{border-top-color:#1c1100}
+.btn.primary{border-color:var(--accent)}
+section.part{
+  --band:#1c1100; --ink:#fff1cf; --ink-2:#ecd9ae; --muted:#cdb584; --accent:#f5ae2e; --rule-strong:rgba(255,210,122,.55);
+  --cut-t:34px;--cut-t2:0px;color:#fff1cf;border:0;padding-block:clamp(70px,8vw,104px)}
+:root:not([data-theme="light"]) section.part{--band:#4a2c00}
+section.part > .part-num{line-height:.8}
+.part-text .eyebrow{display:none}
+.part-chips a:hover{background:#f5ae2e;color:#1c1100;border-color:#f5ae2e}
+section.contact{
+  --band:#ffd27a; --ink:#1c1100; --ink-2:#2b1b00; --muted:#3d2605; --accent:#1c1100; --on-accent:#ffd27a;
+  --rule:rgba(28,17,0,.3); --rule-strong:rgba(28,17,0,.7);
+  --cut-t:34px;--cut-t2:0px;color:#1c1100;padding-block:clamp(70px,8vw,100px)}
+section.contact > .sechead{border-top:0;padding-top:0}
+section.contact h2{font-size:clamp(36px,4.6vw,60px)}
+.contact li a{background:#fff;border:0;border-radius:0;color:#1c1100}
+.contact li a:hover{background:#1c1100;color:#ffd27a}
+.contact li a:hover *{color:#ffd27a}
+.site-foot{border-top:0;background:transparent}
+
+/* navigation */
+.mp-top{background:#f5ae2e;background-image:none;border-bottom:0;box-shadow:none;
+  --ink:#1c1100; --ink-2:#2b1b00; --muted:#3d2605; --accent:#1c1100; --rule:rgba(28,17,0,.4); --rule-strong:rgba(28,17,0,.6); --rule-soft:transparent}
+.mp-where{letter-spacing:0;text-transform:none;font-size:15px;font-weight:500}
+.mp-wn{font-size:15px;font-weight:800}
+.mp-nm{font-size:25px;letter-spacing:-.01em}
+.mp-role{font-size:14.5px;font-weight:600;line-height:1.25;color:#1c1100}
+.mp-brand:hover .mp-nm{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
+.mp-theme,.mp-gh{border-radius:0;font-weight:600}
+.mp-side{background:var(--side);background-image:none;border-right:0}
+.mp-num,.mp-an-n{font-weight:800;font-size:16px}
+.mp-ch-t,.mp-grp-t,.mp-sub-tag{letter-spacing:0;text-transform:none;font-size:15.5px;font-weight:700}
+.mp-grp-t{font-size:15px;font-weight:600}
+.mp-it-n,.mp-sub-n{display:none}
+.mp-nav > a[aria-current],.mp-nav > a.mp-here,.mp-nav .mp-it[aria-current],.mp-nav .mp-ch-btn.mp-cur,.mp-nav .mp-ch-btn.mp-here{background:#f5ae2e;color:#1c1100;font-weight:600;border-radius:0}
+.mp-nav > a[aria-current] .mp-ic,.mp-nav > a.mp-here .mp-ic,.mp-ch-btn.mp-cur .mp-ic,.mp-ch-btn.mp-here .mp-ic{color:#1c1100}
+.mp-nav > a[aria-current]::before,.mp-nav > a.mp-here::before,.mp-ch-btn.mp-cur::before,.mp-ch-btn.mp-here::before{display:none}
+.mp-sub{background:#ffd27a;background-image:none;border-bottom:0;box-shadow:none;--ink:#1c1100;--ink-2:#2b1b00;--muted:#3d2605;--accent:#1c1100;--on-accent:#ffd27a;--rule:transparent;--rule-strong:#1c1100}
+.mp-sub-tag{border:0;outline:0;padding-left:0}
+.mp-sub-tag b{display:none}
+.mp-sub-list a{font-weight:600}
+.pop-x{border-radius:0}
+@media (max-width:860px){
+  .mp-nav{background:var(--side);background-image:none;border-top:0;box-shadow:0 -1px 0 var(--rule)}
+  .mp-nm{font-size:22px}.mp-role{font-size:13.5px}
+  .mp-where{font-size:14px}
+  .mp-items:popover-open{border:0;background:var(--surface)}
+  main > section:first-child,section.part,section.contact{clip-path:polygon(-100vmax var(--cut-t),calc(100% + 100vmax) var(--cut-t2),calc(100% + 100vmax) calc(100% - 20px),-100vmax 100%)}
+  section.part,section.contact{--cut-t:20px}
+}
+@media (max-width:380px){.mp-nm{font-size:19px}.mp-role{font-size:12.5px}}
+/* the gem lights up once, facet by facet, when a page opens */
+@media (prefers-reduced-motion:no-preference){
+  .mp-seal path{animation:mp-lit .6s ease-out both;animation-delay:calc(var(--i)*.07s)}
+  @keyframes mp-lit{from{fill:#4a2c00}}
+}
+@media print{main > section:first-child,section.part,section.contact{box-shadow:none;clip-path:none}}

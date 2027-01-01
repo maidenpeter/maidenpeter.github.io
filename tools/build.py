@@ -27,11 +27,6 @@ GH = "https://github.com/maidenpeter"
 SITE_REPO = f"{GH}/maidenpeter.github.io"
 EMAIL = "marionpeter@nuruops.com"
 LINKEDIN = "https://www.linkedin.com/in/marion-peter"
-FONTS = ("https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400"
-         "&family=IBM+Plex+Sans+Condensed:wght@400;500;600"
-         "&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Pinyon+Script"
-         "&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap")
-
 # Live pages in the analysis repos. Linked, never copied.
 PAGE = dict(
     lossmap=f"{BASE}/ira-kenya-insurance/page/kenya-insurance-loss-map.html",
@@ -78,7 +73,7 @@ def ksh(v):
 def layout(path, title, desc, body, section=None, og_title=None, up="/", series=None, where=None, head=""):
     url = BASE + path
     return f"""<!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -86,7 +81,7 @@ def layout(path, title, desc, body, section=None, og_title=None, up="/", series=
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
 <meta name="author" content="Marion Peter">
-<meta name="theme-color" content="#15253b">
+<meta name="theme-color" content="#f5ae2e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Marion Peter">
 <meta property="og:title" content="{esc(og_title or title)}">
@@ -101,12 +96,11 @@ def layout(path, title, desc, body, section=None, og_title=None, up="/", series=
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 {THEME_HEAD}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{FONTS}">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/nav.css">
 <link rel="stylesheet" href="/assets/viz.css">{head}
+<link rel="stylesheet" href="/assets/nuru.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -116,7 +110,7 @@ def layout(path, title, desc, body, section=None, og_title=None, up="/", series=
 {body}
 </main>
 <footer class="site-foot"><div class="wrap">
-<p>Marion Peter, {esc(ROLE)}. Everything on this site uses public data or anonymised work. Kenya figures come from the Insurance Regulatory Authority's quarterly returns, which are unaudited.</p>
+<p>Marion Peter, {esc(ROLE)}, NuruOps Limited. Everything on this site uses public data or anonymized work. Kenya figures come from the Insurance Regulatory Authority's quarterly returns, which are unaudited.</p>
 <p><a href="mailto:{EMAIL}">Email</a></p>
 </div></footer>
 {NAV_JS}
@@ -375,7 +369,7 @@ def signals(num=None):
 def contact_block(heading="Get in touch", hid="h-contact", num=None):
     return f"""<section id="contact" class="contact" aria-labelledby="{hid}">
 <div class="sechead">{eb(num, "Contact") if num else '<span class="eyebrow">Contact</span>'}<h2 id="{hid}">{heading}</h2>
-<p>If you are hiring for an actuarial, pricing, reserving or data role at an insurer or reinsurer, write to me.</p></div>
+<p>If you are hiring for an actuarial, pricing, reserving or data role at an insurer or reinsurer, write to me. Write to the same address about work with NuruOps.</p></div>
 <ul>
 <li><a href="mailto:{EMAIL}"><span>Email</span><b>{EMAIL}</b></a></li>
 <li><a href="{LINKEDIN}"><span>LinkedIn</span><b>in/marion-peter</b></a></li>
@@ -620,7 +614,7 @@ def mpesa_section(num):
 
 # ------------------------------------------------------------------ pages
 CASES = [
-    dict(slug="dealer-revenue", tag="Kenyan motor dealer group, anonymised",
+    dict(slug="dealer-revenue", tag="Kenyan motor dealer group, anonymized",
          title=f"Revenue was being reported {D['overstated_pct']}% higher than it was earned",
          data=f"Three system extracts: {n(D['rows'])} rows of parts invoices, service jobs and workshop consumption, January 2022 to August 2026.",
          method=f"Joins tested before any total, every unmatched invoice accounted for, bad rows flagged rather than deleted, every figure built in pandas and in Excel and reconciled cell by cell ({n(D['cells_match'])} of {n(D['cells'])}).",
@@ -644,7 +638,7 @@ def load_products():
 
 
 PRINCIPLES = [
-    ("Rebuild before analysing", "A regulator's table is a secondary source. Every IRA table was rebuilt from its parts and matched to the printed total before any finding was drawn from it."),
+    ("Rebuild before analyzing", "A regulator's table is a secondary source. Every IRA table was rebuilt from its parts and matched to the printed total before any finding was drawn from it."),
     ("Read across quarters as well as down the page", f"A return can add up and still be wrong. {w(K['error_returns'], True)} IRA returns pass every identity but fail when read against the same insurer's other quarters, so they are flagged and kept out of quarterly totals."),
     ("Flag, never delete", "Excluded rows stay in the data with a flag, so any exclusion can be reversed and audited by someone else."),
     ("Say what it cannot tell you", "Each page names its data and method before its first finding and ends with its limits. Grades and rankings are screening measures, not credit ratings."),
@@ -1100,7 +1094,7 @@ def about_work():
 
 def about():
     edu = [
-        ("In progress", "MSc Data Science and Analytics", "Strathmore University, Business Analytics specialisation"),
+        ("In progress", "MSc Data Science and Analytics", "Strathmore University, Business Analytics specialization"),
         ("2025", "Software Engineering Certificate", "Moringa School"),
         ("2023", "BSc Actuarial Science", "Strathmore University"),
     ]
@@ -1114,7 +1108,7 @@ def about():
     body = f"""<section aria-labelledby="h1">
 <span class="eyebrow">About</span>
 <h1 id="h1">Marion Peter</h1>
-<p class="lede">{esc(ROLE)}. I studied actuarial science at Strathmore, trained in software engineering at Moringa School, and am now completing an MSc in data science and analytics. The work I like best starts by checking whether the data can be trusted.</p>
+<p class="lede">I work in innovation and analytics at NuruOps Limited. I studied actuarial science at Strathmore, trained in software engineering at Moringa School, and am now completing an MSc in data science and analytics. The work I like best starts by checking whether the data can be trusted.</p>
 </section>
 <section aria-labelledby="h-work">
 <div class="sechead"><span class="eyebrow">What I work on</span><h2 id="h-work">Reserving, pricing and data</h2>
@@ -1198,7 +1192,7 @@ def ask_about():
         [["M-Pesa Statement to Excel", MPESA_ASK], MPESA_URL, "Open the tool", "/"],
         [["M-Pesa Statement to Excel", MPESA_DATA], "/#mpesa-series", "The M-Pesa series on the home page", "/"],
         [["KilimoShield", kilimo["line"].split(". ")[-1].rstrip(".") + "."], *kilimo_home]])
-    rebuild = next(p for p in PRINCIPLES if p[0] == "Rebuild before analysing")
+    rebuild = next(p for p in PRINCIPLES if p[0] == "Rebuild before analyzing")
     pdfs = dict(lead=yes, points=[
         [list(rebuild), "/#method", "How I work", "/"],
         [[f"{K['pdf_match']} of {K['pdf_total']} figures match IRA's own PDF releases"], "/kenya-insurance/", "The Kenya series", "/kenya-insurance/"],
